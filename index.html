@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Wife Ankita 💜</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  font-family:'Trebuchet MS',sans-serif;
+  background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+
+/* ===== LOADING ===== */
+#loading{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+
+.loader{
+  width:260px;height:6px;
+  background:#222;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:20px;
+}
+
+.progress{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#ff9a9e,#a18cd1);
+  animation:load 4s forwards;
+}
+
+@keyframes load{to{width:100%;}}
+
+/* ===== GIFT ===== */
+.gift-container{
+  position:relative;
+  width:260px;height:260px;
+  cursor:pointer;
+  display:none;
+}
+
+.box{
+  width:100%;height:100%;
+  background:linear-gradient(145deg,#8e2de2,#4a00e0);
+  border-radius:30px;
+  box-shadow:0 20px 40px rgba(0,0,0,.5);
+  position:absolute;
+}
+
+.ribbon-vertical,.ribbon-horizontal{
+  position:absolute;
+  background:linear-gradient(#ff4e50,#f9d423);
+  border-radius:20px;
+}
+
+.ribbon-vertical{width:40px;height:100%;left:50%;transform:translateX(-50%);}
+.ribbon-horizontal{height:40px;width:100%;top:50%;transform:translateY(-50%);}
+
+.lid{
+  position:absolute;width:100%;height:80px;
+  background:linear-gradient(145deg,#a18cd1,#fbc2eb);
+  border-radius:30px 30px 15px 15px;
+  top:-60px;
+  transition:1s cubic-bezier(.2,.8,.2,1);
+}
+
+/* ===== PAGES ===== */
+.page{
+  position:fixed;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px;
+  background:radial-gradient(circle,#141e30,#000);
+  opacity:0;
+  transform:scale(.9);
+  pointer-events:none;
+  transition:1s;
+}
+
+.page.active{
+  opacity:1;
+  transform:scale(1);
+  pointer-events:auto;
+}
+
+.title{
+  font-size:38px;
+  background:linear-gradient(90deg,#ff9a9e,#fad0c4,#a18cd1);
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 10px #ff9a9e;}
+  to{text-shadow:0 0 30px #a18cd1;}
+}
+
+.page p{
+  margin-top:20px;
+  font-size:20px;
+  max-width:750px;
+  line-height:1.7;
+}
+
+button{
+  margin-top:30px;
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(90deg,#ff9a9e,#fbc2eb);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* ===== FLOWERS ===== */
+.flower{
+  position:fixed;
+  width:16px;height:16px;
+  background:radial-gradient(circle,#ff9a9e,#ffdde1);
+  border-radius:50%;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+.big-name{
+  font-size:55px;
+  margin-top:25px;
+  background:linear-gradient(90deg,#ff9a9e,#fad0c4,#a18cd1);
+  -webkit-background-clip:text;
+  color:transparent;
+  text-shadow:0 0 30px #ff9a9e;
+}
+
+/* ===== ROSE SECTION ===== */
+.rose-section{
+  margin-top:30px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  animation:fadeRose 2s ease forwards;
+  opacity:0;
+}
+
+@keyframes fadeRose{
+  to{opacity:1;}
+}
+
+.rose-img{
+  width:180px;
+  border-radius:20px;
+  box-shadow:0 0 30px rgba(255,154,158,0.6);
+  animation:softFloat 4s ease-in-out infinite;
+}
+
+@keyframes softFloat{
+  0%{transform:translateY(0px);}
+  50%{transform:translateY(-10px);}
+  100%{transform:translateY(0px);}
+}
+
+.rose-text{
+  margin-top:15px;
+  font-size:18px;
+  max-width:400px;
+  line-height:1.6;
+  color:#ffdede;
+}
+
+.back-btn{
+  margin-top:40px;
+  background:linear-gradient(90deg,#4a00e0,#8e2de2);
+}
+
+</style>
+</head>
+<body>
+
+<div id="loading">
+  <h1>Loading Love For Ankita 💜</h1>
+  <div class="loader"><div class="progress"></div></div>
+</div>
+
+<div class="gift-container" onclick="openGift()" id="gift">
+  <div class="box"></div>
+  <div class="ribbon-vertical"></div>
+  <div class="ribbon-horizontal"></div>
+  <div class="lid" id="lid"></div>
+</div>
+
+<!-- Pages -->
+<div class="page" id="p1">
+  <h1 class="title">How Important You Are 💜</h1>
+  <p>
+    You are my peace, my strength, my happiness.  
+    Life feels complete because of you.
+  </p>
+  <button onclick="next(1)">Next</button>
+</div>
+
+<div class="page" id="p2">
+  <h1 class="title">Funny Truth 😂</h1>
+  <p>
+    You are sweet… but sometimes bossy 😜  
+    Cute… but dramatic 😆  
+    And I love every version of you!
+  </p>
+  <button onclick="next(2)">Next</button>
+</div>
+
+<div class="page" id="p3">
+  <h1 class="title">Thank You 💖</h1>
+  <p>
+    Thank you for loving me, supporting me,  
+    and being my best friend.
+  </p>
+  <button onclick="finalPage()">Final Surprise</button>
+</div>
+
+<div class="page" id="final">
+  <h1 class="title">Happy Birthday 💜</h1>
+  <p>
+    I am so lucky to have you in my life.
+  </p>
+
+  <div class="big-name">
+    Love You So Much <br>
+    My Wife Ankita 💍💖
+  </div>
+
+  <!-- ROSE IMAGE PLACE -->
+  <div class="rose-section">
+    <!-- Put your rose image in same folder and name it rose.jpg -->
+    <img src="rose.jpg" alt="Romantic Rose" class="rose-img">
+    <p class="rose-text">
+      A rose for the most beautiful soul in my life 🌹
+    </p>
+  </div>
+
+  <button class="back-btn" onclick="restart()">Back To Start</button>
+</div>
+
+<script>
+
+setTimeout(()=>{
+  document.getElementById("loading").style.display="none";
+  document.getElementById("gift").style.display="block";
+},4000);
+
+let opened=false;
+
+function openGift(){
+  if(opened) return;
+  opened=true;
+  document.getElementById("lid").style.transform="rotateX(150deg)";
+  setTimeout(()=>{
+    document.getElementById("gift").style.display="none";
+    show("p1");
+  },900);
+}
+
+function show(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function next(n){ show("p"+(n+1)); }
+
+function finalPage(){
+  show("final");
+  startFlowers();
+}
+
+function createFlower(){
+  const f=document.createElement("div");
+  f.className="flower";
+  f.style.left=Math.random()*100+"vw";
+  f.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),6000);
+}
+
+let flowerInterval;
+function startFlowers(){
+  flowerInterval=setInterval(createFlower,200);
+}
+
+function restart(){
+  clearInterval(flowerInterval);
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("gift").style.display="block";
+  document.getElementById("lid").style.transform="rotateX(0deg)";
+  opened=false;
+}
+
+</script>
+
+</body>
+</html>
